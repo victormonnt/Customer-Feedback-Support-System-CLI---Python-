@@ -1,0 +1,125 @@
+# NOTE:
+# This project was created as part of a university assignment.
+# The system simulates a customer service (ombudsman) application.
+# All user interactions are in Portuguese due to academic requirements.
+# This project focuses on demonstrating core programming concepts,
+# including CRUD operations, control structures, and data manipulation in Python.
+
+print ("\n=== Sistema de Ouvidoria UniFacisa ===")
+feedbacks = []
+
+while True:
+
+    ouvidoria = int(input("\n=== MENU PRINCIPAL === \n"
+                          "1 - Registrar atendimento \n"
+                          "2 - Listar atendimentos \n"
+                          "3 - Buscar por nome \n"
+                          "4 - Remover atendimento "
+                          "\n5 - Atualizar atendimento \n"
+                          "6 - Exibir quantidade de registros \n"
+                          "7 - Sair \nDigite a opção desejada: "))
+
+# REGISTRO DE ATENDIMENTOS
+    if ouvidoria == 1:
+        nome = str(input("Informe o seu nome: ")).title()
+        tipoA = int(input("Selecione o tipo de atendimento (1 - Reclamação / 2 - Elogio / 3 - Sugestão): "))
+        if tipoA == 1:
+            tipoA = "Reclamação"
+        elif tipoA == 2:
+            tipoA = "Elogio"
+        elif tipoA == 3:
+            tipoA = "Sugestão"
+        mensagem = str(input(f"{nome}, por favor, descreva seu feedback: "))
+        atendimento = [nome, tipoA, mensagem]
+        feedbacks.append(atendimento)
+
+# LISTAR ATENDIMENTOS
+    elif ouvidoria == 2:
+        if len(feedbacks) == 0:
+            print("\nNão há atendimentos cadastrados no momento.")
+        else:
+            for atendimento in feedbacks:
+                print("\n--- Atendimento ---")
+                print("Nome:", atendimento[0])
+                print("Tipo:", atendimento[1])
+                print("Mensagem:", atendimento[2])
+        print("\nOperação realizada com sucesso.")
+
+# BUSCAR POR NOME
+    elif ouvidoria == 3:
+        encontrado = False
+        nomeBusca = str(input("Informe o nome do usuário para busca: ")).title()
+        for atendimento in feedbacks:
+            if nomeBusca == atendimento[0]:
+                if not encontrado:
+                    print(f"\nRegistros encontrados para o usuário {nomeBusca}:")
+                encontrado = True
+                print("\n--- Atendimento ---")
+                print("Nome:", atendimento[0])
+                print("Tipo:", atendimento[1])
+                print("Mensagem:", atendimento[2])
+        if not encontrado:
+            print("\nNenhum atendimento encontrado para o nome informado.")
+        print("\nOperação realizada com sucesso.")
+
+# REMOVER ATENDIMENTO
+    elif ouvidoria == 4:
+        if len(feedbacks) == 0:
+            print("\nNão há atendimentos disponíveis para remoção.")
+        else:
+            for i, feedback in enumerate(feedbacks):
+                print(f"\n[{i+1}]")
+                print("Nome:", feedback[0])
+                print("Tipo:", feedback[1])
+                print("Mensagem:", feedback[2])
+
+            indice = int(input("\nInforme o número do atendimento que deseja remover: ")) - 1
+
+            if 0 <= indice < len(feedbacks):
+                feedbacks.pop(indice)
+                print("\nAtendimento removido com sucesso.")
+            else:
+                print("\nÍndice inválido.")
+
+# ATUALIZAR
+    elif ouvidoria == 5:
+        if len(feedbacks) == 0:
+            print("\nNão há atendimentos disponíveis para atualização.")
+        else:
+            for i, feedback in enumerate(feedbacks):
+                print(f"\n[{i+1}]")
+                print("Nome:", feedback[0])
+                print("Tipo:", feedback[1])
+                print("Mensagem:", feedback[2])
+
+            substituir = int(input("\nInforme o número do atendimento que deseja atualizar: ")) - 1
+
+            if 0 <= substituir < len(feedbacks):
+                nome = str(input("Informe o novo nome: ")).title()
+                tipoA = int(input("Selecione o tipo de atendimento (1 - Reclamação / 2 - Elogio / 3 - Sugestão): "))
+                if tipoA == 1:
+                    tipoA = "Reclamação"
+                elif tipoA == 2:
+                    tipoA = "Elogio"
+                elif tipoA == 3:
+                    tipoA = "Sugestão"
+                mensagem = str(input(f"{nome}, descreva o novo feedback: "))
+                atendimento = [nome, tipoA, mensagem]
+
+                feedbacks[substituir] = atendimento
+                print("\nAtendimento atualizado com sucesso.")
+            else:
+                print("\nÍndice inválido.")
+
+# MOSTRAR QUANTIDADE
+    elif ouvidoria == 6:
+        if len(feedbacks) > 0:
+            print(f"\nTotal de atendimentos registrados: {len(feedbacks)}")
+        else:
+            print("\nNão há atendimentos registrados no momento.")
+
+# SAIR
+    elif ouvidoria != 7:
+        print("\nOpção inválida. Por favor, selecione uma opção válida.")
+    else:
+        exit("\nEncerrando o sistema. Obrigado por utilizar a Ouvidoria UniFacisa!")
